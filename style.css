@@ -1,0 +1,182 @@
+/* --- Variables de Couleurs (Light Mode par Défaut) --- */
+:root {
+    --bg-color: #eef1f5;
+    --container-bg: white;
+    --text-color: #2c3e50;
+    --input-bg: white;
+    --input-border: #ccc;
+    --list-border: #eee;
+    --task-bg: #fff;
+    --primary-color: #3498db;
+    --secondary-icon-color: #7f8c8d;
+}
+
+/* --- Global & Layout --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    background: var(--container-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    transition: background 0.3s;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--list-border);
+}
+
+#app-title {
+    color: var(--text-color);
+    margin: 0 auto; /* Centrer le titre */
+    font-size: 2em;
+}
+
+/* --- Input Section --- */
+.input-section {
+    display: flex;
+    margin-bottom: 25px;
+    gap: 10px;
+}
+
+#task-input {
+    flex-grow: 1;
+    padding: 12px;
+    border: 2px solid var(--input-border);
+    border-radius: 8px;
+    font-size: 1em;
+    background: var(--input-bg);
+    color: var(--text-color);
+    transition: border-color 0.3s;
+}
+
+#task-input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+#add-task-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: background-color 0.3s;
+}
+
+#add-task-btn:hover {
+    background-color: #2980b9;
+}
+
+/* --- Task List --- */
+#task-list {
+    list-style: none;
+    padding: 0;
+}
+
+#task-list li {
+    background: var(--task-bg);
+    border-bottom: 1px solid var(--list-border);
+    padding: 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1em;
+}
+
+.task-content {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.task-content input[type="checkbox"] {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.task-text {
+    flex-grow: 1;
+    padding: 0 10px;
+}
+
+/* Style pour les tâches complétées */
+.completed .task-text {
+    text-decoration: line-through;
+    color: #95a5a6;
+}
+
+/* --- Actions & Settings Buttons --- */
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--secondary-icon-color);
+    cursor: pointer;
+    font-size: 1.5em;
+    margin-right: 10px;
+    transition: color 0.3s;
+    padding: 0;
+}
+.icon-btn:hover {
+    color: var(--primary-color);
+}
+
+
+.task-actions button {
+    background: none;
+    border: none;
+    color: var(--secondary-icon-color);
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 1.1em;
+    transition: color 0.3s;
+}
+
+.task-actions .edit-btn:hover {
+    color: #f39c12; /* Jaune pour Modifier */
+}
+
+.task-actions .delete-btn:hover {
+    color: #e74c3c; /* Rouge pour Supprimer */
+}
+
+
+/* --- Dark Mode Styles --- */
+.dark-mode {
+    /* Redéfinition des variables */
+    --bg-color: #121212;
+    --container-bg: #1f1f1f;
+    --text-color: #f1f1f1;
+    --input-bg: #333;
+    --input-border: #555;
+    --list-border: #333;
+    --task-bg: #1f1f1f;
+    --primary-color: #5d9cec; /* Un bleu plus clair pour le contraste */
+    --secondary-icon-color: #bbb;
+}
+
+.dark-mode #app-title, 
+.dark-mode #task-input,
+.dark-mode .task-text {
+    color: var(--text-color);
+}
